@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcp-qnow"
+version = "0.1.0"
+description = "Collection of MCP servers for Qnow Operations, Quantum computation, Graph datascience & more"
+readme = "README.md"
+authors = [{ name = "Alejandro Giraldo Londoño" }]
+requires-python = ">=3.12"
+dependencies = [
+    "deepeval>=4.0.5",
+    "fastapi>=0.136.3",
+    "graphdatascience>=1.22",
+    "langchain>=0.3.27",
+    "langchain-mcp-adapters>=0.1.11",
+    "langchain-neo4j>=0.5.0",
+    "langchain-ollama>=0.3.10",
+    "langchain-openai>=0.3.35",
+    "langgraph>=0.6.8",
+    "langgraph-cli[inmem]>=0.4.2",
+    "mcp[cli]>=1.16.0",
+    "neo4j>=5.28.2",
+    "neo4j-agent-memory>=0.5.0",
+    "networkx>=3.6.1",
+    "pennylane>=0.45.0",
+    "pip>=26.1.2",
+    "pydantic-settings>=2.0.0",
+    "pytest>=9.0.3",
+    "python-dotenv>=1.0.0",
+    "qiskit>=2.4.1",
+    "qiskit-machine-learning>=0.9.0",
+    "torch>=2.12.0",
+    "torchvision>=0.27.0",
+    "uvicorn[standard]>=0.30.0",
+]
+
+[project.scripts]
+mcp-hub = "mcp_qnow.main:run"
+mcp-qiskit = "mcp_qnow.servers.quantum_qiskit_server:run_stdio"
+mcp-gds = "mcp_qnow.servers.graph_datascience_server:run_stdio"
+mcp-neo4j = "mcp_qnow.servers.neo4j_server:run_stdio"
+mcp-zenziya = "mcp_qnow.private.zenziya_server:run_stdio"
+mcp-pennylane = "mcp_qnow.servers.quantum_pennylane_server:run_stdio"
+mcp-agent-memory = "mcp_qnow.servers.agent_memory_server:run_stdio"
+mcp-deepeval = "mcp_qnow.servers.deepeval_server:run_stdio"
+mcp-chemistry = "mcp_qnow.servers.chemistry_server:run_stdio"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcp_qnow"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

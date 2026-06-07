@@ -1,0 +1,15 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "qiskit": "./src/mcp_qnow/agents/graphs/qiskit.py:graph",
+    "gds": "./src/mcp_qnow/agents/graphs/gds.py:graph",
+    "neo4j": "./src/mcp_qnow/agents/graphs/neo4j.py:graph",
+    "zenziya": "./src/mcp_qnow/agents/graphs/zenziya.py:graph",
+    "pennylane": "./src/mcp_qnow/agents/graphs/pennylane.py:graph",
+    "agent_memory": "./src/mcp_qnow/agents/graphs/agent_memory.py:graph",
+    "deepeval": "./src/mcp_qnow/agents/graphs/deepeval.py:graph",
+    "chemistry": "./src/mcp_qnow/agents/graphs/chemistry.py:graph"
+  },
+  "env": "./.env",
+  "python_version": "3.12"
+}
